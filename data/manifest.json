@@ -1,0 +1,63 @@
+{
+  "schema": "pc-data-manifest-v1",
+  "problem_id": "PC-008580",
+  "compression": "gzip -9 -n (mtime=0, deterministic)",
+  "omitted": [
+    "scheduler batch script",
+    "solve (compiled binary)",
+    "pack-*.out",
+    "pack-*.err",
+    "glass",
+    "stage.txt"
+  ],
+  "files": [
+    {
+      "file": "problem.json.gz",
+      "source_file": "problem.json",
+      "raw_bytes": 3717,
+      "raw_sha256": "b26636dffffacfbc2ee99883f34c462eb932eade1f6303b0d85794bce38a729d",
+      "gzip_bytes": 1511,
+      "gzip_sha256": "d6e6cecbcab4d71a862cff2dd03f564f044cf6e4c12493cbd95f7d909ce2c211"
+    },
+    {
+      "file": "solve.cpp.gz",
+      "source_file": "solve.cpp",
+      "raw_bytes": 8523,
+      "raw_sha256": "906341035c1729749c5dada0c79b1ddba299779f910e8952f427d86363994fcd",
+      "gzip_bytes": 3713,
+      "gzip_sha256": "f8af01bbdaa31ada832e0b5049c0705e1e822f2e5509db9f4031759840c52334"
+    },
+    {
+      "file": "results_0.json.gz",
+      "source_file": "results_0.json",
+      "raw_bytes": 87264,
+      "raw_sha256": "32c5e8ddeea1a1d3cc0ecc70a5d38357fc22302930335c6de1653897c17936f4",
+      "gzip_bytes": 19068,
+      "gzip_sha256": "97fa1995d782bd4b20b9e1cc3b9952ea0cb4907ccc33996d3b0e7a2897733441"
+    },
+    {
+      "file": "results_1.json.gz",
+      "source_file": "results_1.json",
+      "raw_bytes": 87710,
+      "raw_sha256": "58579efcbe7516c6067b78751a06e725c1e5b6de05d5a3be73b63e99ed93b4f7",
+      "gzip_bytes": 19362,
+      "gzip_sha256": "6d4cc76d66880adebc527e6272a4b82371a4955c62275bc1af2e42f9c968fed1"
+    },
+    {
+      "file": "results_2.json.gz",
+      "source_file": "results_2.json",
+      "raw_bytes": 87913,
+      "raw_sha256": "94dfbe13a0904f3ecad7af9577b558a45c1923b91f1cc8a694c807da012b70df",
+      "gzip_bytes": 19524,
+      "gzip_sha256": "8b287a025f9fc9bb16b54bac33c767e4fe56ec83ace771f0c28bf51d6567cc41"
+    },
+    {
+      "file": "results_3.json.gz",
+      "source_file": "results_3.json",
+      "raw_bytes": 88016,
+      "raw_sha256": "b0be728db78fcb46d325b89abfe4189b2c60480e91c860f99862e4b90a189bd5",
+      "gzip_bytes": 19601,
+      "gzip_sha256": "eb22cc2293004ef0a4e001374a4df5c455059189aa07324e38a043637bd2603b"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+PC-008580 VERIFICATION REPORT
+=============================
+manifest_files_verified: 6
+records_verified: 2048
+exact_E_m2_Msun: 25.848856 (SD=19.125660)
+exact_E_loss_factor: 0.400000 (SD=0.129099)
+global_max_mass_balance_rel: 2.600108e-06 (limit=5.000000e-06)
+global_max_zero_event_wind_err_Msun: 8.026824e-05 (limit=5.000000e-04)
+shard_summary:
+  shard=0 rate=1 N_mean=3.0449 (th=3.0, z=+0.59) add_mean=78.59 (th=77.55, z=+0.42) prompt_mean=22.79 wind_mean=12.34 final_mean=128.17 p/add=0.2987 mass_ratio_fac=0.7512 p_share=0.5843 n_zero=21
+  shard=1 rate=3 N_mean=8.9590 (th=9.0, z=-0.31) add_mean=229.72 (th=232.64, z=-0.71) prompt_mean=71.77 wind_mean=20.94 final_mean=222.01 p/add=0.3132 mass_ratio_fac=0.7903 p_share=0.7671 n_zero=0
+  shard=2 rate=5 N_mean=15.1309 (th=15.0, z=+0.75) add_mean=385.91 (th=387.73, z=-0.34) prompt_mean=128.61 wind_mean=31.91 final_mean=310.59 p/add=0.3316 mass_ratio_fac=0.8194 p_share=0.7981 n_zero=0
+  shard=3 rate=7 N_mean=20.9805 (th=21.0, z=-0.09) add_mean=535.81 (th=542.83, z=-1.06) prompt_mean=180.31 wind_mean=42.83 final_mean=397.18 p/add=0.3358 mass_ratio_fac=0.8456 p_share=0.8085 n_zero=0
+tamper_tests_rejected: 12/12
+status: PASS
