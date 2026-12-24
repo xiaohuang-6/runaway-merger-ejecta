@@ -1,8 +1,11 @@
-# Verification Log — PC-008580
+# Computation and Revision Log (PC-008580)
 
-- Compressed 6 source artifacts (`problem.json`, `solve.cpp`, `results_0.json`–`results_3.json`) into `data/` with deterministic `gzip -9 -n` (`mtime=0`) and recorded raw and compressed SHA-256 digests in `data/manifest.json`.
-- Omitted internal batch-scheduler scripts (`scheduler batch script`), compiled binary (`solve`), Slurm output/error logs (`pack-*.out`, `pack-*.err`), and auxiliary marker files (`glass`, `stage.txt`).
-- Verified all 5 literature references (`arXiv:2110.10175`, `arXiv:2601.07917`, `arXiv:2506.12132`, `doi:10.3847/1538-4357/ae6585`, `arXiv:2603.26872`) for exact authors, titles, venues, and identifiers.
-- Derived and verified Theorem 1 (exact mass conservation, universal bounds $0.1+s \le f(s,b) \le 0.5+s \subseteq [0.1,0.7]$, strict constructiveness $\Delta M_{\mathrm{net}} > 0.3\,m_2 \ge 1.5\;M_\odot$, per-replica ratio bounds), Theorem 2 (Poisson collision counts, log-uniform companion mass moments via exact formula and composite Simpson rule, Wald's identity, loss-factor moments, large-mass reduced-mass limit), and Proposition 3 (exact $N=0$ closed-form wind solution and 6-significant-digit JSON rounding bound).
-- Audited all 2,048 replicas across `results_0.json.gz`–`results_3.json.gz` with 0 errors and verified 12/12 fail-closed tamper tests in `verify.py`.
-- Confirmed byte-identical output across two consecutive runs of `PYTHONDONTWRITEBYTECODE=1 bash verify.sh` and wrote `check_output.txt` and `candidate.json`.
+## Revision 1 (2026-12-24 — addressing `#6163` intake review)
+
+1. Downloaded primary published literature sources and data grids:
+   - Ramírez-Galeano et al. (2025, `arXiv:2506.12132`): all three published `[Fe/H] = -2.00` CSV grids (`NormalMLT`, `MLT++L.I.`, `MLT++`), stored losslessly gzipped in `data_calibrated/`.
+   - González Prieto et al. (2026, `arXiv:2602.10191`, `doi:10.3847/1538-4357/ae6585`): analyzed `collAIder` `data_v1.csv` (`27,720` SPH runs at `Z = 0.01 Z_sun`), exporting summary statistics, `C_OLS`, pericenter slope `c_1`, and empirical quantiles into `data_calibrated/literature_calibration.json`.
+   - Rantala et al. (2026, `arXiv:2601.07917`): extracted Eq. 1 (`C = 0.30`), Table 1 `PARSEC` $R_\star(M, Z)$ fits, Eq. 3 `Vink (2018)` wind law, and `HD9Z1`/`HD9Z2` mass histories.
+2. Implemented pure-stdlib `data_calibrated/solve_calibrated.py` (`17` scenarios, exact RK2 wind integration, Heggie 1976 focused rate, finite-cluster loss-cone cap, net mass loss allowed, mass balance `<1e-9`).
+3. Retained legacy `data/` archive intact (`2,048` replicas, `12/12` tamper tests rejected).
+4. Extended `verify.py` to check `data_calibrated/` digests, independently reproduce the RG25 `141.4 M_sun` single-collision benchmark from the gzipped CSV, verify `GP26` negative pericenter slope, net-loss regime, and metallicity flip.

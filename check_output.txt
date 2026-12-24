@@ -1,15 +1,29 @@
 PC-008580 VERIFICATION REPORT
 =============================
-manifest_files_verified: 6
-records_verified: 2048
-exact_E_m2_Msun: 25.848856 (SD=19.125660)
-exact_E_loss_factor: 0.400000 (SD=0.129099)
-global_max_mass_balance_rel: 2.600108e-06 (limit=5.000000e-06)
-global_max_zero_event_wind_err_Msun: 8.026824e-05 (limit=5.000000e-04)
-shard_summary:
-  shard=0 rate=1 N_mean=3.0449 (th=3.0, z=+0.59) add_mean=78.59 (th=77.55, z=+0.42) prompt_mean=22.79 wind_mean=12.34 final_mean=128.17 p/add=0.2987 mass_ratio_fac=0.7512 p_share=0.5843 n_zero=21
-  shard=1 rate=3 N_mean=8.9590 (th=9.0, z=-0.31) add_mean=229.72 (th=232.64, z=-0.71) prompt_mean=71.77 wind_mean=20.94 final_mean=222.01 p/add=0.3132 mass_ratio_fac=0.7903 p_share=0.7671 n_zero=0
-  shard=2 rate=5 N_mean=15.1309 (th=15.0, z=+0.75) add_mean=385.91 (th=387.73, z=-0.34) prompt_mean=128.61 wind_mean=31.91 final_mean=310.59 p/add=0.3316 mass_ratio_fac=0.8194 p_share=0.7981 n_zero=0
-  shard=3 rate=7 N_mean=20.9805 (th=21.0, z=-0.09) add_mean=535.81 (th=542.83, z=-1.06) prompt_mean=180.31 wind_mean=42.83 final_mean=397.18 p/add=0.3358 mass_ratio_fac=0.8456 p_share=0.8085 n_zero=0
-tamper_tests_rejected: 12/12
+legacy_manifest_files_verified: 6
+legacy_records_verified: 2048
+legacy_global_max_mass_balance_rel: 2.600108e-06 (limit=5.000000e-06)
+legacy_tamper_tests_rejected: 12/12
+calibrated_manifest_files_verified: 6
+RG25_30_on_1008p7_NormalMLT_Mloss_Msun: 141.404 (paper=141.4)
+Rantala26_AppendixA_doubling_floss_cumu: 0.2135 (paper=0.214)
+GP26_v100_collaider: C_OLS=0.14058 C_vs_rp_slope=-0.21352 merger_net_loss_frac=0.00696
+calibrated_scenarios:
+  S0_LegacyAdHoc_HD9_nh_Z0.01          N=   1.9 nl_ev= 0.00% add=   41.1 acc=    0.0 pr=   12.3 wind=     1.6 Mf=   127.2 p/add=0.351 p_sh=0.686
+  S1_GP26_SPH_HD9_nh_Z0.01             N=   2.2 nl_ev= 2.89% add=   51.0 acc=    0.0 pr=    5.0 wind=     2.0 Mf=   144.0 p/add=0.134 p_sh=0.521
+  S2_Rantala26_HD9_nh_Z0.01            N=   1.9 nl_ev= 0.00% add=   40.0 acc=    0.0 pr=    8.8 wind=     1.6 Mf=   129.6 p/add=0.249 p_sh=0.654
+  S3_Rantala26_HD9_nh_Z0.10            N=   1.7 nl_ev= 0.00% add=   37.2 acc=    0.0 pr=    8.1 wind=     8.0 Mf=   121.0 p/add=0.249 p_sh=0.348
+  S0r_LegacyAdHoc_Runaway_Z0.01        N=  38.6 nl_ev= 0.00% add=  790.3 acc=    0.0 pr=  292.8 wind=    15.9 Mf=   581.6 p/add=0.373 p_sh=0.956
+  S1r_GP26_SPH_Runaway_Z0.01           N=  81.2 nl_ev= 0.81% add= 1672.5 acc=    0.0 pr=  192.7 wind=    98.9 Mf=  1480.8 p/add=0.113 p_sh=0.794
+  S2r_Rantala26_Runaway_Z0.01          N=  49.5 nl_ev= 0.00% add= 1042.9 acc=    0.0 pr=  282.0 wind=    25.5 Mf=   835.4 p/add=0.261 p_sh=0.933
+  S3r_Rantala26_Runaway_Z0.10          N=  80.5 nl_ev= 0.00% add= 1648.9 acc=    0.0 pr=  459.5 wind=   342.9 Mf=   946.5 p/add=0.267 p_sh=0.732
+  S3b_Rantala26_Runaway_Z0.01_LBV      N=  58.3 nl_ev= 0.00% add= 1194.6 acc=    0.0 pr=  327.3 wind=    27.3 Mf=   940.0 p/add=0.263 p_sh=0.938
+  S3c_Rantala26_Runaway_Z1.00          N= 106.0 nl_ev= 0.00% add= 2273.5 acc=    0.0 pr=  629.6 wind=  1094.7 Mf=   649.2 p/add=0.267 p_sh=0.380
+  S4_RG25_NormalMLT_Macc0_R60x         N= 140.4 nl_ev= 0.21% add=   94.3 acc=    0.0 pr=   41.0 wind=   134.0 Mf=   919.3 p/add=0.362 p_sh=0.132
+  S4b_RG25_NormalMLT_Macc0_R60x_seg    N=  62.2 nl_ev=17.49% add=  547.2 acc=    0.0 pr= 1235.8 wind=    49.0 Mf=   262.4 p/add=2.309 p_sh=0.962
+  S5_RG25_MLTppLI_Macc0_R15x           N=  54.0 nl_ev= 0.12% add=   34.1 acc=    0.0 pr=    4.9 wind=   200.8 Mf=   828.4 p/add=0.055 p_sh=0.018
+  S5b_RG25_MLTppLI_Macc1e-3_R15x       N= 321.4 nl_ev= 0.00% add=  210.3 acc= 5000.0 pr=    2.3 wind=  2316.0 Mf=  3892.0 p/add=0.007 p_sh=0.001
+  S5c_RG25_MLTppLI_Macc1e-2_R15x       N=2693.2 nl_ev= 0.00% add= 1734.3 acc=50000.0 pr=    3.5 wind= 39887.5 Mf= 12843.2 p/add=0.002 p_sh=0.000
+  S5d_RG25_MLTppLI_Macc1e-3_R15x_seg   N= 444.6 nl_ev= 0.22% add= 3622.5 acc= 5000.0 pr=  445.9 wind=  3714.0 Mf=  5462.6 p/add=0.123 p_sh=0.106
+  S6_RG25_MLTpp_Macc1e-3_R1x           N=  21.3 nl_ev= 0.00% add=   10.9 acc= 5000.0 pr=    0.0 wind=  2223.7 Mf=  3787.2 p/add=0.000 p_sh=0.000
 status: PASS

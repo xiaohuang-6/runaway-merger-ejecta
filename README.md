@@ -1,40 +1,18 @@
-# PC-008580: Exact Mass-Budget Bounds, Stochastic Moments, and Full Archive Audit for the Synthetic Runaway Merger Ejecta Model
+# PC-008580: Literature-Calibrated Runaway Merger Ejecta and Pre-Collapse Bound Mass
 
-Partial, machine-verified analytical and audit contribution to Physics Commons problem **`PC-008580`** (*Collision ejecta and the final mass of runaway merger stars in metal-poor clusters*).
+**Problem:** `PC-008580` (*Collision ejecta and the final mass of runaway merger stars in metal-poor clusters*)  
+**Status:** Partially resolved — replaces the ad-hoc `f = 0.1 + s + 0.4 b²` law, frozen collision rate, and frozen wind with published `Ramírez-Galeano et al. (2025)` `[Fe/H]=-2.00` grids (including net mass loss), `González Prieto et al. (2026)` `collAIder` SPH calibration (`27,720` runs, `Z = 0.01 Z_sun`), `Rantala et al. (2026)` Glebbeek `C=0.3` + `PARSEC` $R_\star(M,Z)$, `Vink (2018)` winds, and `Heggie (1976)` gravitational focusing; retains the legacy 2,048-replica archive in `data/` unchanged.
 
-**Scope note:** The underlying simulation (`data/solve.cpp.gz`) is an exploratory synthetic piecewise-deterministic Markov process (PDMP) with Poisson collisions over `3 Myr` and a frozen wind law. **No calibrated astrophysical ejecta yields, hydrodynamic predictions, or pre-collapse black-hole seed masses are claimed.**
+## Key Verified Results
 
-## Summary of Verified Results
+- **Published benchmarks reproduced:** RG25 Sec. 3.1 `30 M_sun + 1008.7 M_sun` (`NormalMLT`): **`141.404 M_sun`** (paper: `141.4`); Rantala+2026 Appendix A doubling loss (`C=0.30`): **`0.2135`** (paper: `0.214`); GP26 `collAIder` (`v_inf = 100 km/s`): `C_OLS = 0.1406`, **`c_1 = −0.2135`** (head-on loses `2.7×` more than grazing — opposite sign of the legacy law!).
+- **Legacy ad-hoc bias (`Runaway, Z = 0.01 Z_sun`):** `S0r` overpredicts `M_prompt/M_add` by `3.3×` vs. `S1r` (`0.373` vs. `0.113`) and underpredicts final bound mass by `2.55×` (`581.6` vs. `1,480.8 M_sun`).
+- **Net mass loss realized (`S4b_RG25_NormalMLT_Macc0_R60x_seg`):** `17.49%` of collisions cause net mass loss, `M_prompt / M_add = 2.309` (`96.2%` prompt share), eroding a `1,000 M_sun` star down to **`262.4 M_sun`**.
+- **Conveyor-belt & metallicity split:** `S5c_RG25_MLTppLI_Macc1e-2_R15x` yields `M_f = 12,843 M_sun` and `M_unbound = 39,891 M_sun` (vs. RG25 `~16,000` / `~40,000 M_sun`); `S2r`/`S3r` match Rantala+2026 `m_coll/m_gain` (`0.270/0.279` vs. `0.281/0.284`) and flip prompt share from `93.3%` (`0.01 Z_sun`) to `73.2%` (`0.10 Z_sun`) to `38.0%` (`1.00 Z_sun`).
 
-1. **Theorem 1 (Exact accounting, bounds, and strict constructiveness):**
-   - Exact conservation $M_0 + M_{\mathrm{add}} - M_{\mathrm{prompt}} - M_{\mathrm{wind}} = M_f$ with $0.1 + s \le f(s,b) \le 0.5 + s \subseteq [0.1, 0.7]$.
-   - Every encounter is strictly constructive by construction: $\Delta M_{\mathrm{net}} = m_2 - f\mu > 0.3\,m_2 \ge 1.5\;M_\odot$ (destructive encounters cannot occur).
-   - Two-sided per-replica ratio bounds $(0.1+s) M_{\min}/(M_{\min}+75) \le M_{\mathrm{prompt}}/M_{\mathrm{add}} \le 0.5+s$.
-2. **Theorem 2 (Exact stochastic moments & large-mass limit):**
-   - $N \sim \mathrm{Poisson}(3\lambda)$ for $\lambda \in \{1, 3, 5, 7\}\;\mathrm{Myr}^{-1}$; $\mathbb{E}[m_2] = 70/\ln 15 \approx 25.848856\;M_\odot$ ($\mathrm{SD} \approx 19.125660\;M_\odot$); Wald's identity $\mathbb{E}[M_{\mathrm{add}}] = 210\lambda/\ln 15$.
-   - $\mathbb{E}[f] = 0.4$, $\mathrm{Var}(f) = 1/60$; the normalized ratio $\mathcal{R} = M_{\mathrm{prompt}}/[M_{\mathrm{add}}(0.3+s)]$ isolates the reduced-mass factor $\langle M/(M+m_2)\rangle \to 1^-$.
-3. **Proposition 3 (Zero-event closed-form wind check):**
-   - For $N=0$, $M_f = M_0\exp(-3 w_r \sqrt{M_0/100})$; verified across all 21 zero-event replicas in `results_0.json.gz` (`max err = 8.03e-05 M_sun`, pure 6-digit JSON rounding).
-4. **Full 2,048-replica archive audit (`results_0.json.gz`–`results_3.json.gz`):**
-   - Verified SHA-256 digests and byte lengths for all 6 compressed artifacts in `data/manifest.json`.
-   - 0 schema, seed, bound, or conservation errors (`max rel residual = 2.60e-06 <= 5e-6`).
-   - $\overline{M_{\mathrm{prompt}}/M_{\mathrm{add}}}$ rises monotonically from `0.2987` ($\lambda=1$) to `0.3358` ($\lambda=7$), all strictly below $\mathbb{E}[f] = 0.4$; prompt ejecta share of total mass loss rises from `58.4%` to `80.9%`.
+## Verification
 
-## Reproduction
-
-Pure Python 3 standard library only (zero external packages required):
-
-```sh
+```bash
 PYTHONDONTWRITEBYTECODE=1 bash verify.sh
 ```
-
-Confirmed byte-identical across two consecutive runs with **12/12 fail-closed tamper tests** rejected.
-
-## Repository Contents
-
-- `proof.md` — full derivations, proofs, audit table, scope limits, and verified references
-- `verify.py` / `verify.sh` — self-contained pure-stdlib verifier + 12/12 fail-closed tamper tests
-- `check_output.txt` — exact stdout of `PYTHONDONTWRITEBYTECODE=1 bash verify.sh`
-- `candidate.json` — machine-readable summary of verified claims and audit metrics
-- `log.md` — concise verification log
-- `data/` — losslessly compressed (`gzip -9 -n`, `mtime=0`) source artifacts and `data/manifest.json`
+Pure Python 3 stdlib, zero external dependencies; checks both `data/` (`12/12` tamper tests) and `data_calibrated/` (`17` scenarios, lossless published RG25 grids).

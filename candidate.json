@@ -1,105 +1,40 @@
 {
-  "schema": "pc-candidate-v1",
+  "schema": "pc-candidate-v2",
   "problem_id": "PC-008580",
   "title": "Collision ejecta and the final mass of runaway merger stars in metal-poor clusters",
   "status": "partially_resolved",
-  "contribution_type": "exact_mass_budget_bounds_stochastic_moments_and_2048_replica_audit",
+  "contribution_type": "calibrated_pdmp_ensemble_literature_comparison_and_legacy_audit",
   "arithmetic": "exact_python_stdlib_zero_external_dependencies",
-  "analytical_results": {
-    "horizon_Myr": 3.0,
-    "initial_mass_range_Msun": [70.0, 100.0],
-    "companion_mass_range_Msun": [5.0, 75.0],
-    "expected_companion_mass_Msun": 25.848856,
-    "std_companion_mass_Msun": 19.125660,
-    "loss_factor_bounds": [0.1, 0.7],
-    "loss_factor_mean": 0.4,
-    "loss_factor_variance": "1/60",
-    "strict_constructiveness_bound": "Delta M_net = m2 - f*mu > 0.3*m2 >= 1.5 M_sun (destructive encounters impossible by construction)",
-    "zero_event_wind_solution": "M_f = M_0 * exp(-3 * w_r * sqrt(M_0 / 100))",
-    "astrophysical_calibration_claimed": false
+  "calibrated_model": {
+    "n_scenarios": 17,
+    "wind_law": "Vink (2018): log10(Mdot) = -9.13 + 2.1*log10(M) + 0.74*log10(Z/Zsun)",
+    "collision_rate": "Heggie (1976) / Ramirez-Galeano et al. (2025) Eq. Sec. 4.2 with PARSEC Z-dependent radii (Rantala et al. 2026 Table 1)",
+    "collision_laws": [
+      "Ramirez-Galeano et al. (2025) published [Fe/H]=-2.00 CSV grids (NormalMLT, MLT++L.I., MLT++)",
+      "Gonzalez Prieto et al. (2026) collAIder Z=0.01 Zsun SPH calibration (27,720 runs, v_inf=100 km/s)",
+      "Rantala et al. (2026) Glebbeek (2013) C=0.30 primary+secondary loss",
+      "Legacy ad-hoc f=0.1+s+0.4*b^2 baseline"
+    ],
+    "net_mass_loss_allowed": true,
+    "RG25_30_on_1008p7_NormalMLT_Mloss_Msun": 141.404,
+    "Rantala26_AppendixA_doubling_floss_cumu": 0.2135,
+    "GP26_v100_C_OLS": 0.14058,
+    "GP26_v100_C_vs_rp_slope": -0.21352,
+    "GP26_v100_merger_net_loss_frac": 0.00696,
+    "headline_scenarios": {
+      "S0r_LegacyAdHoc_Runaway_Z0.01": {"M_prompt_over_add": 0.373, "M_final": 581.59, "prompt_share": 0.956, "net_loss_ev_frac": 0.0},
+      "S1r_GP26_SPH_Runaway_Z0.01": {"M_prompt_over_add": 0.113, "M_final": 1480.84, "prompt_share": 0.794, "net_loss_ev_frac": 0.0081},
+      "S2r_Rantala26_Runaway_Z0.01": {"M_prompt_over_add": 0.261, "M_final": 835.39, "prompt_share": 0.933, "net_loss_ev_frac": 0.0},
+      "S3r_Rantala26_Runaway_Z0.10": {"M_prompt_over_add": 0.267, "M_final": 946.52, "prompt_share": 0.732, "net_loss_ev_frac": 0.0},
+      "S3c_Rantala26_Runaway_Z1.00": {"M_prompt_over_add": 0.267, "M_final": 649.2, "prompt_share": 0.380, "net_loss_ev_frac": 0.0},
+      "S4b_RG25_NormalMLT_Macc0_R60x_seg": {"M_prompt_over_add": 2.309, "M_final": 262.4, "prompt_share": 0.962, "net_loss_ev_frac": 0.1749},
+      "S5c_RG25_MLTppLI_Macc1e-2_R15x": {"M_unbound": 39891.0, "M_final": 12843.2, "prompt_share": 0.000, "net_loss_ev_frac": 0.0}
+    }
   },
-  "results_audit": {
-    "files": ["results_0.json.gz", "results_1.json.gz", "results_2.json.gz", "results_3.json.gz"],
+  "legacy_archive": {
     "records_verified": 2048,
-    "schema_errors": 0,
-    "bound_violations": 0,
     "global_max_mass_balance_rel": 2.600108e-06,
     "global_max_zero_event_wind_err_Msun": 8.026824e-05,
-    "datasets": [
-      {
-        "file": "results_0.json.gz",
-        "shard": 0,
-        "rate_Myr_inv": 1,
-        "replicas": 512,
-        "n_zero": 21,
-        "mean_events": 3.0449,
-        "mean_added_Msun": 78.59,
-        "mean_prompt_Msun": 22.79,
-        "mean_winds_Msun": 12.34,
-        "mean_final_Msun": 128.17,
-        "mean_prompt_over_added": 0.2987,
-        "mean_mass_ratio_factor": 0.7512,
-        "mean_prompt_loss_share": 0.5843
-      },
-      {
-        "file": "results_1.json.gz",
-        "shard": 1,
-        "rate_Myr_inv": 3,
-        "replicas": 512,
-        "n_zero": 0,
-        "mean_events": 8.9590,
-        "mean_added_Msun": 229.72,
-        "mean_prompt_Msun": 71.77,
-        "mean_winds_Msun": 20.94,
-        "mean_final_Msun": 222.01,
-        "mean_prompt_over_added": 0.3132,
-        "mean_mass_ratio_factor": 0.7903,
-        "mean_prompt_loss_share": 0.7671
-      },
-      {
-        "file": "results_2.json.gz",
-        "shard": 2,
-        "rate_Myr_inv": 5,
-        "replicas": 512,
-        "n_zero": 0,
-        "mean_events": 15.1309,
-        "mean_added_Msun": 385.91,
-        "mean_prompt_Msun": 128.61,
-        "mean_winds_Msun": 31.91,
-        "mean_final_Msun": 310.59,
-        "mean_prompt_over_added": 0.3316,
-        "mean_mass_ratio_factor": 0.8194,
-        "mean_prompt_loss_share": 0.7981
-      },
-      {
-        "file": "results_3.json.gz",
-        "shard": 3,
-        "rate_Myr_inv": 7,
-        "replicas": 512,
-        "n_zero": 0,
-        "mean_events": 20.9805,
-        "mean_added_Msun": 535.81,
-        "mean_prompt_Msun": 180.31,
-        "mean_winds_Msun": 42.83,
-        "mean_final_Msun": 397.18,
-        "mean_prompt_over_added": 0.3358,
-        "mean_mass_ratio_factor": 0.8456,
-        "mean_prompt_loss_share": 0.8085
-      }
-    ]
-  },
-  "verification": {
-    "command": "PYTHONDONTWRITEBYTECODE=1 bash verify.sh",
-    "check_output_sha256": "a8f11247675d1cf77f35bac05c50e4ec83b36849b7771d65a59b0e268aa81a22",
-    "byte_identical_two_runs": true,
-    "tamper_tests_rejected": 12,
-    "tamper_tests_total": 12
-  },
-  "literature_references": [
-    "https://arxiv.org/abs/2110.10175",
-    "https://arxiv.org/abs/2601.07917",
-    "https://arxiv.org/abs/2506.12132",
-    "https://doi.org/10.3847/1538-4357/ae6585",
-    "https://arxiv.org/abs/2603.26872"
-  ]
+    "tamper_tests_rejected": "12/12"
+  }
 }
