@@ -9,6 +9,8 @@ frozen-wind / ad-hoc f=0.1+s+0.4*b^2 benchmark with:
 2. Gonzalez Prieto et al. (2026, ApJ 1005, 131, arXiv:2602.10191) collAIder
    Z=0.01 Z_sun SPH-calibrated collision law C(r_p/R_sum) = c0 + c1*(r_p/R_sum)
    with empirical net-mass-loss tail (20/2873 mergers at v_inf=100 km/s).
+   NOTE: collAIder spans 0.2-64 M_sun ZAMS/MS stars; applying this fit to
+   M > 64 M_sun targets or companions is an extrapolation beyond the SPH grid.
 3. Rantala et al. (2026, arXiv:2601.07917) Glebbeek (2013) law f=0.3*q/(1+q)^2
    applied to M+m2 (primary + secondary loss), PARSEC Z-dependent radii (Table 1),
    and Vink (2018) metallicity-dependent VMS wind law (Eq. 3).
@@ -387,7 +389,7 @@ def main():
     # n_star ~ rho_h / 1.5 M_sun ~ 4.3e7 pc^-3 (core segregated massive-star environment).
     # Note: rate_boost=1.0 is pure unsegregated Heggie; we also run HD9 core-density case directly!
     hd9 = dict(n_star_pc3=4.3e7, m_cl_msun=1.5e5, r_h_pc=0.065)
-    # Cluster 2: Exact Ramirez-Galeano et al. (2025) Sec. 4.1 static proto-GC (N*=1e5, M_cl=1e5, R_h=0.2 pc)
+    # Cluster 2: Ramirez-Galeano et al. (2025) Sec. 4.1 static proto-GC parameters (N*=1e5, M_cl=1e5, R_h=0.2 pc)
     # n_star = 0.5*N* / (4/3 pi R_h^3) ~ 1.49e6 pc^-3
     rg_cl = dict(n_star_pc3=1.49e6, m_cl_msun=1.0e5, r_h_pc=0.20)
 
@@ -402,7 +404,10 @@ def main():
         run_ensemble("S3_Rantala26_HD9_nh_Z0.10", 128, 858003, 3.0, 100.0, 0.10, **hd9,
                      companion_mode="segregated_5_150", loss_law="rantala2026_C0.3", inflate=1.0),
 
-        # --- Regime A2: Runaway core (segregated/binary-enhanced Heggie rate with finite-cluster loss-cone cap) ---
+        # --- Regime A2: Runaway core (ad-hoc rate_boost=6.0 multiplier on Heggie rate + finite-cluster cap) ---
+        # NOTE: rate_boost=6.0 is an ad-hoc, uncalibrated multiplier (not derived from
+        # Rantala et al. 2026) chosen to lift N from ~2 to ~50-106 collisions over 3 Myr.
+        # Full sensitivity across rate_boost in {1, 3, 6, 12} for S1r is computed below.
         run_ensemble("S0r_LegacyAdHoc_Runaway_Z0.01", 32, 858020, 3.0, 100.0, 0.01, **hd9,
                      companion_mode="segregated_5_150", loss_law="legacy_adhoc", inflate=1.0, rate_boost=6.0, rate_cap_myr=500.0, record_history=True),
         run_ensemble("S1r_GP26_SPH_Runaway_Z0.01", 32, 858021, 3.0, 100.0, 0.01, **hd9,
@@ -416,10 +421,11 @@ def main():
         run_ensemble("S3c_Rantala26_Runaway_Z1.00", 32, 858025, 3.0, 100.0, 1.00, **hd9,
                      companion_mode="segregated_5_150", loss_law="rantala2026_C0.3", inflate=1.0, rate_boost=6.0, rate_cap_myr=500.0),
 
-        # --- Regime B: Exact Ramirez-Galeano+2025 proto-GC (M0=1000 Msun, [Fe/H]=-2.00, Z=0.01 Z_sun) ---
-        # NormalMLT reaches extended supergiant radii (~2400 R_sun => inflate~60x PARSEC 35 R_sun);
-        # MLT++L.I. is intermediate (inflate~15x => ~525 R_sun); MLT++ is compact (inflate=1x).
-        # Cap at 2400 R_sun matching RG25 Sec. 2.2 ceiling.
+        # --- Regime B: Simplified RG25-like proto-GC (M0=1000 Msun, [Fe/H]=-2.00, Z=0.01 Z_sun) ---
+        # NOTE: inflate=60x (capped at 2400 R_sun) and inflate=15x are simplified radius
+        # proxies, NOT RG25's actual Fig. 1(b) M-R tracks. In RG25 Sec. 2.2 / Fig. 1(b),
+        # 2400 and 3000 R_sun are the transient peaks of MLT++ and MLT++L.I. (which then
+        # contract to ~50-150 R_sun), whereas NormalMLT grows monotonically to ~8000-28000 R_sun.
         run_ensemble("S4_RG25_NormalMLT_Macc0_R60x", 24, 858010, 3.0, 1000.0, 0.01, **rg_cl,
                      companion_mode="kroupa_0.1_120", loss_law="rg2025_grid", rg_grid=g_mlt, mdot_acc_yr=0.0, inflate=60.0, record_history=True),
         run_ensemble("S4b_RG25_NormalMLT_Macc0_R60x_seg", 24, 858011, 3.0, 1000.0, 0.01, **rg_cl,
@@ -436,6 +442,80 @@ def main():
                      companion_mode="kroupa_0.1_120", loss_law="rg2025_grid", rg_grid=g_pp, mdot_acc_yr=1e-3, inflate=1.0),
     ]
 
+    # --- Revision 2 diagnostics: rate_boost sensitivity, one-factor ablations, RG25 checks ---
+    rate_boost_sens_s1r = [
+        run_ensemble(f"S1r_rb{int(rb)}", 32, 858021, 3.0, 100.0, 0.01, **hd9,
+                     companion_mode="segregated_5_150", loss_law="gp2026_collaider_v100",
+                     collaider_v100=v100, inflate=1.0, rate_boost=rb, rate_cap_myr=500.0, record_history=True)
+        for rb in (1.0, 3.0, 6.0, 12.0)
+    ]
+
+    # One-factor-at-a-time ablations on identical RG25-like cluster (M0=1000, Macc=0, 3 Myr, Z=0.01, rb=1.0, seg 1-150)
+    ablation_specs = [
+        ("Abl_NormalMLT_R1x", "rg2025_grid", g_mlt, 1.0),
+        ("Abl_NormalMLT_R15x", "rg2025_grid", g_mlt, 15.0),
+        ("Abl_NormalMLT_R60x", "rg2025_grid", g_mlt, 60.0),
+        ("Abl_MLTppLI_R1x", "rg2025_grid", g_li, 1.0),
+        ("Abl_MLTppLI_R15x", "rg2025_grid", g_li, 15.0),
+        ("Abl_MLTppLI_R60x", "rg2025_grid", g_li, 60.0),
+        ("Abl_MLTpp_R1x", "rg2025_grid", g_pp, 1.0),
+        ("Abl_MLTpp_R15x", "rg2025_grid", g_pp, 15.0),
+        ("Abl_MLTpp_R60x", "rg2025_grid", g_pp, 60.0),
+        ("Abl_Rantala26_R1x", "rantala2026_C0.3", None, 1.0),
+        ("Abl_Rantala26_R60x", "rantala2026_C0.3", None, 60.0),
+        ("Abl_GP26_SPH_extrap_R1x", "gp2026_collaider_v100", None, 1.0),
+        ("Abl_GP26_SPH_extrap_R60x", "gp2026_collaider_v100", None, 60.0),
+    ]
+    one_factor_ablations = [
+        run_ensemble(aname, 24, 858011, 3.0, 1000.0, 0.01, **rg_cl,
+                     companion_mode="segregated_1_150", loss_law=alaw,
+                     collaider_v100=v100, rg_grid=agrid, mdot_acc_yr=0.0, inflate=ainf)
+        for aname, alaw, agrid, ainf in ablation_specs
+    ]
+
+    # S5c with collisions switched OFF (pure accretion + Vink 2018 winds over 5 Myr)
+    m_off, mw_off, ma_off = step_wind_and_accretion(1000.0, 5.0 * MYR_YR, 0.01, mdot_acc_yr=1e-2)
+    s5c_on = [s for s in scenarios if s["name"] == "S5c_RG25_MLTppLI_Macc1e-2_R15x"][0]
+    # NormalMLT with Macc = 1e-4 Msun/yr check (compare against RG25 20,000 Msun in ~67.8 kyr)
+    mlt_1e4_68kyr = run_ensemble("RG25check_NormalMLT_Macc1e-4_68kyr", 16, 858010, 0.068, 1000.0, 0.01, **rg_cl,
+                                 companion_mode="kroupa_0.1_120", loss_law="rg2025_grid", rg_grid=g_mlt,
+                                 mdot_acc_yr=1e-4, inflate=60.0)
+    mlt_1e4_0p5myr = run_ensemble("RG25check_NormalMLT_Macc1e-4_0p5Myr", 16, 858010, 0.5, 1000.0, 0.01, **rg_cl,
+                                  companion_mode="kroupa_0.1_120", loss_law="rg2025_grid", rg_grid=g_mlt,
+                                  mdot_acc_yr=1e-4, inflate=60.0)
+
+    # Direct Heggie (1976) / Binney & Tremaine rate comparison against RG25 Fig. Plot5Myr.png
+    # (using approximate M, R from RG25 Fig. 1(b) and N_col / t_end from Plot5Myr.png)
+    def pure_heggie_no_r2(m_t, r_t_rsun):
+        r1_cm = r_t_rsun * R_SUN_CM
+        sig0 = math.pi * (r1_cm ** 2)
+        v_inf2 = 2.0 * G_CGS * m_t * M_SUN_G / r1_cm
+        v_m2 = 1.8 * (3.0 * G_CGS * rg_cl["m_cl_msun"] * M_SUN_G) / (8.0 * rg_cl["r_h_pc"] * PC_CM)
+        l2 = 3.0 / (4.0 * v_m2)
+        gam = (2.0 * sig0 / math.sqrt(math.pi * l2)) * (1.0 + l2 * v_inf2)
+        return (rg_cl["n_star_pc3"] / (PC_CM ** 3)) * gam * YR_S * MYR_YR
+
+    rg25_rate_audit = []
+    for label, mt, rt, ncol, tend in [
+        ("MLT_Macc1.0_avg", 10000.0, 20000.0, 8917, 0.0103),
+        ("MLTppLI_Macc1e-4", 8000.0, 120.0, 24298, 5.0),
+        ("MLTppLI_Macc1e-2", 16000.0, 150.0, 47514, 5.0),
+        ("MLTpp_Macc1e-4", 2000.0, 50.0, 2215, 5.0),
+        ("MLTpp_Macc1e-2", 16000.0, 130.0, 37889, 5.0),
+    ]:
+        rg_r = ncol / tend
+        hr = pure_heggie_no_r2(mt, rt)
+        rg25_rate_audit.append({
+            "case": label,
+            "M_approx_Msun": mt,
+            "R_approx_Rsun": rt,
+            "RG25_Plot5Myr_Ncol_approx": ncol,
+            "RG25_t_end_Myr": tend,
+            "RG25_rate_per_Myr": round(rg_r, 1),
+            "Heggie1976_rate_per_Myr": round(hr, 2),
+            "ratio_RG25_over_Heggie": round(rg_r / hr, 1),
+        })
+
     # Single-collision sanity benchmark against RG25 Sec. 3.1 exact quote (30 Msun onto 1008.7 Msun NormalMLT)
     bench_loss_30_1000 = g_mlt.loss_msun(30.0, 1008.6778363320084)
     # Rantala+2026 Appendix A cumulative doubling check (1000 -> 2000 Msun, q << 1, C=0.3)
@@ -449,8 +529,13 @@ def main():
     f_cumu_double = m_l_d / m_d
 
     out = {
-        "schema": "pc-8580-calibrated-v1",
+        "schema": "pc-8580-calibrated-v2",
         "problem_id": "PC-008580",
+        "notes": {
+            "rate_boost_S0r_to_S3c": "Ad-hoc uncalibrated multiplier rate_boost=6.0 applied in S0r-S3c to elevate collision counts into the runaway regime; sensitivity across {1,3,6,12} reported in rate_boost_sensitivity_S1r.",
+            "GP26_SPH_extrapolation": "collAIder (arXiv:2602.10191) spans 0.2-64 M_sun MS stars; applying its fit above 64 M_sun is an extrapolation.",
+            "RG25_discrepancy": "Standard Heggie (1976) evaluation of RG25 stated proto-GC parameters yields rates ~150-210x below RG25 Plot5Myr.png; S5c final mass is dominated by gas accretion + Vink (2018) winds (see rg25_revision2_audit).",
+        },
         "rg25_grid_sizes": {"NormalMLT": g_mlt.n_rows, "MLT++L.I.": g_li.n_rows, "MLT++": g_pp.n_rows},
         "benchmarks_reproduced": {
             "RG25_30_on_1008p7_NormalMLT_Mloss_Msun": round(bench_loss_30_1000, 3),
@@ -467,6 +552,35 @@ def main():
             "RG25_conveyor_belt": lit["rg2025_benchmarks"],
         },
         "scenarios": scenarios,
+        "rate_boost_sensitivity_S1r": rate_boost_sens_s1r,
+        "one_factor_ablations": one_factor_ablations,
+        "rg25_revision2_audit": {
+            "S5c_collisions_OFF": {
+                "M0_Msun": 1000.0,
+                "t_end_Myr": 5.0,
+                "mdot_acc_Msun_yr": 1e-2,
+                "M_acc_Msun": round(ma_off, 2),
+                "M_wind_Msun": round(mw_off, 2),
+                "M_unbound_Msun": round(mw_off, 2),
+                "M_final_Msun": round(m_off, 2),
+            },
+            "S5c_collisions_ON_vs_OFF": {
+                "delta_M_final_Msun": round(s5c_on["mean_M_final_Msun"] - m_off, 2),
+                "delta_M_final_pct": round(100.0 * (s5c_on["mean_M_final_Msun"] - m_off) / m_off, 2),
+                "delta_M_unbound_Msun": round(s5c_on["mean_M_unbound_Msun"] - mw_off, 2),
+                "delta_M_unbound_pct": round(100.0 * (s5c_on["mean_M_unbound_Msun"] - mw_off) / mw_off, 2),
+                "collision_supply_frac_of_total_gain": round(
+                    s5c_on["mean_M_add_Msun"] / (s5c_on["mean_M_add_Msun"] + s5c_on["mean_M_acc_Msun"]), 4
+                ),
+                "prompt_ejecta_frac_of_total_unbound": round(
+                    s5c_on["mean_M_prompt_Msun"] / s5c_on["mean_M_unbound_Msun"], 6
+                ),
+                "RG25_Plot5Myr_approx_merger_supply_Msun": 50000.0,
+                "ratio_RG25_to_S5c_merger_supply": round(50000.0 / s5c_on["mean_M_add_Msun"], 1),
+            },
+            "NormalMLT_Macc1e-4_checks": [mlt_1e4_68kyr, mlt_1e4_0p5myr],
+            "Heggie1976_vs_RG25_Plot5Myr_rates": rg25_rate_audit,
+        },
     }
     out_path = os.path.join(HERE, "calibrated_results.json")
     json.dump(out, open(out_path, "w", encoding="utf-8"), indent=2)
@@ -481,6 +595,19 @@ def main():
             f"Mf={s['mean_M_final_Msun']:8.1f} [{s['p16_p84_M_final_Msun'][0]:.0f},{s['p16_p84_M_final_Msun'][1]:.0f}] | "
             f"p/add={s['mean_prompt_over_added']:.3f} p_sh={s['mean_prompt_loss_share']:.3f}"
         )
+    print("\n--- S1r RATE_BOOST SENSITIVITY ---")
+    for s in rate_boost_sens_s1r:
+        print(f"  rb={s['rate_boost']:4.1f} N={s['mean_events']:6.1f} add={s['mean_M_add_Msun']:7.1f} Mf={s['mean_M_final_Msun']:7.1f} p/add={s['mean_prompt_over_added']:.3f} p_sh={s['mean_prompt_loss_share']:.3f}")
+    print("\n--- ONE-FACTOR ABLATIONS (RG25 cluster, M0=1000, Macc=0, 3 Myr, rb=1.0, seg 1-150) ---")
+    for s in one_factor_ablations:
+        print(f"  {s['name']:26s} N={s['mean_events']:6.1f} nl={100*s['net_loss_event_fraction']:5.2f}% add={s['mean_M_add_Msun']:7.1f} pr={s['mean_M_prompt_Msun']:7.1f} Mf={s['mean_M_final_Msun']:7.1f} p/add={s['mean_prompt_over_added']:.3f} p_sh={s['mean_prompt_loss_share']:.3f}")
+    print("\n--- RG25 REVISION-2 AUDIT ---")
+    print("  S5c collisions OFF:", out["rg25_revision2_audit"]["S5c_collisions_OFF"])
+    print("  S5c ON vs OFF:", out["rg25_revision2_audit"]["S5c_collisions_ON_vs_OFF"])
+    for x in (mlt_1e4_68kyr, mlt_1e4_0p5myr):
+        print(f"  {x['name']}: N={x['mean_events']} add={x['mean_M_add_Msun']} acc={x['mean_M_acc_Msun']} Mf={x['mean_M_final_Msun']}")
+    for row in rg25_rate_audit:
+        print(" ", row)
 
 
 if __name__ == "__main__":

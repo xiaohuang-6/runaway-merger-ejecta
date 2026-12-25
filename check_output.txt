@@ -26,4 +26,25 @@ calibrated_scenarios:
   S5c_RG25_MLTppLI_Macc1e-2_R15x       N=2693.2 nl_ev= 0.00% add= 1734.3 acc=50000.0 pr=    3.5 wind= 39887.5 Mf= 12843.2 p/add=0.002 p_sh=0.000
   S5d_RG25_MLTppLI_Macc1e-3_R15x_seg   N= 444.6 nl_ev= 0.22% add= 3622.5 acc= 5000.0 pr=  445.9 wind=  3714.0 Mf=  5462.6 p/add=0.123 p_sh=0.106
   S6_RG25_MLTpp_Macc1e-3_R1x           N=  21.3 nl_ev= 0.00% add=   10.9 acc= 5000.0 pr=    0.0 wind=  2223.7 Mf=  3787.2 p/add=0.000 p_sh=0.000
+rate_boost_sensitivity_S1r:
+  rb= 1.0 N=   1.9 add=   32.8 Mf=  127.8 p/add=0.095 p_sh=0.491
+  rb= 3.0 N=  10.3 add=  197.9 Mf=  263.7 p/add=0.123 p_sh=0.733
+  rb= 6.0 N=  81.2 add= 1672.5 Mf= 1480.8 p/add=0.113 p_sh=0.794
+  rb=12.0 N= 287.5 add= 5910.6 Mf= 4174.1 p/add=0.120 p_sh=0.454
+one_factor_ablations (M0=1000, Macc=0, 3 Myr, Z=0.01, rb=1.0, seg 1-150):
+  Abl_NormalMLT_R1x          N=   2.6 nl_ev=22.58% add=   34.0 pr=   91.2 Mf=  822.3 p/add=1.661 p_sh=0.268
+  Abl_NormalMLT_R15x         N=  25.8 nl_ev=15.32% add=  259.4 pr=  589.5 Mf=  581.0 p/add=2.147 p_sh=0.796
+  Abl_NormalMLT_R60x         N=  62.2 nl_ev=17.49% add=  547.2 pr= 1235.8 Mf=  262.4 p/add=2.309 p_sh=0.962
+  Abl_MLTppLI_R1x            N=   2.7 nl_ev=10.94% add=   34.3 pr=   42.9 Mf=  864.3 p/add=0.497 p_sh=0.147
+  Abl_MLTppLI_R15x           N=  32.8 nl_ev= 9.28% add=  320.5 pr=  360.8 Mf=  837.1 p/add=1.068 p_sh=0.687
+  Abl_MLTppLI_R60x           N= 143.4 nl_ev= 7.24% add= 1258.8 pr= 1228.2 Mf=  894.2 p/add=0.977 p_sh=0.893
+  Abl_MLTpp_R1x              N=   2.7 nl_ev= 0.00% add=   34.4 pr=    1.6 Mf=  901.7 p/add=0.035 p_sh=0.012
+  Abl_MLTpp_R15x             N=  42.7 nl_ev= 0.00% add=  413.2 pr=    5.9 Mf= 1228.0 p/add=0.019 p_sh=0.033
+  Abl_MLTpp_R60x             N= 335.5 nl_ev= 0.00% add= 2900.6 pr=    6.2 Mf= 3220.8 p/add=0.002 p_sh=0.009
+  Abl_Rantala26_R1x          N=   2.7 nl_ev= 0.00% add=   34.4 pr=    9.8 Mf=  894.6 p/add=0.293 p_sh=0.063
+  Abl_Rantala26_R60x         N= 270.6 nl_ev= 0.00% add= 2382.1 pr=  694.3 Mf= 2281.9 p/add=0.292 p_sh=0.631
+  Abl_GP26_SPH_extrap_R1x    N=   2.6 nl_ev= 1.61% add=   29.2 pr=    4.5 Mf=  893.1 p/add=0.159 p_sh=0.030
+  Abl_GP26_SPH_extrap_R60x   N= 311.8 nl_ev= 0.84% add= 2702.3 pr=  328.6 Mf= 2806.4 p/add=0.122 p_sh=0.368
+S5c_collisions_OFF: M_acc=50000.0 M_wind=38416.2 M_final=12583.8
+S5c_ON_vs_OFF: dM_final=+259.5 (+2.06%) dM_unbound=+1474.8 (+3.84%) coll_gain_frac=0.0335 prompt_unbound_frac=0.000088
 status: PASS

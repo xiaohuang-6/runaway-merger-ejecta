@@ -240,10 +240,26 @@ def verify_calibrated(repo_root):
             > scens["S3c_Rantala26_Runaway_Z1.00"]["mean_prompt_loss_share"],
             "Expected prompt share to decrease monotonically with increasing metallicity Z")
 
+    # Verify revision-2 audits: rate_boost sensitivity, one-factor ablations, S5c collisions OFF
+    rb_list = res["rate_boost_sensitivity_S1r"]
+    require([r["rate_boost"] for r in rb_list] == [1.0, 3.0, 6.0, 12.0], "Expected rate_boost in {1,3,6,12}")
+    for r in rb_list:
+        require(r["max_mass_balance_rel"] < 1e-9, f"Mass balance too large in {r['name']}")
+    abl = {a["name"]: a for a in res["one_factor_ablations"]}
+    require(len(abl) == 13, f"Expected 13 one-factor ablation runs, got {len(abl)}")
+    for a in abl.values():
+        require(a["max_mass_balance_rel"] < 1e-9, f"Mass balance too large in {a['name']}")
+    # Independently recompute S5c collisions OFF via RK2
+    m_off_chk, mw_off_chk, ma_off_chk = sc.step_wind_and_accretion(1000.0, 5.0 * sc.MYR_YR, 0.01, mdot_acc_yr=1e-2)
+    off = res["rg25_revision2_audit"]["S5c_collisions_OFF"]
+    require(abs(off["M_final_Msun"] - m_off_chk) < 0.05 and abs(off["M_wind_Msun"] - mw_off_chk) < 0.05,
+            "S5c collisions-OFF RK2 mismatch")
+
     # Verify candidate.json alignment
     cand = json.loads((repo_root / "candidate.json").read_text(encoding="utf-8"))
     require(cand["problem_id"] == "PC-008580", "candidate.json problem_id mismatch")
     require(cand["calibrated_model"]["n_scenarios"] == 17, "candidate.json scenario count mismatch")
+    require(cand["calibrated_model"]["S0r_to_S3c_rate_boost"] == 6.0, "candidate.json rate_boost mismatch")
     return res
 
 
@@ -274,6 +290,17 @@ def main():
             f"pr={s['mean_M_prompt_Msun']:7.1f} wind={s['mean_M_wind_Msun']:8.1f} "
             f"Mf={s['mean_M_final_Msun']:8.1f} p/add={s['mean_prompt_over_added']:.3f} p_sh={s['mean_prompt_loss_share']:.3f}"
         )
+    print("rate_boost_sensitivity_S1r:")
+    for s in cal["rate_boost_sensitivity_S1r"]:
+        print(f"  rb={s['rate_boost']:4.1f} N={s['mean_events']:6.1f} add={s['mean_M_add_Msun']:7.1f} Mf={s['mean_M_final_Msun']:7.1f} p/add={s['mean_prompt_over_added']:.3f} p_sh={s['mean_prompt_loss_share']:.3f}")
+    print("one_factor_ablations (M0=1000, Macc=0, 3 Myr, Z=0.01, rb=1.0, seg 1-150):")
+    for s in cal["one_factor_ablations"]:
+        print(f"  {s['name']:26s} N={s['mean_events']:6.1f} nl_ev={100*s['net_loss_event_fraction']:5.2f}% add={s['mean_M_add_Msun']:7.1f} pr={s['mean_M_prompt_Msun']:7.1f} Mf={s['mean_M_final_Msun']:7.1f} p/add={s['mean_prompt_over_added']:.3f} p_sh={s['mean_prompt_loss_share']:.3f}")
+    aud = cal["rg25_revision2_audit"]
+    off = aud["S5c_collisions_OFF"]
+    cmp_s = aud["S5c_collisions_ON_vs_OFF"]
+    print(f"S5c_collisions_OFF: M_acc={off['M_acc_Msun']:.1f} M_wind={off['M_wind_Msun']:.1f} M_final={off['M_final_Msun']:.1f}")
+    print(f"S5c_ON_vs_OFF: dM_final={cmp_s['delta_M_final_Msun']:+.1f} ({cmp_s['delta_M_final_pct']:+.2f}%) dM_unbound={cmp_s['delta_M_unbound_Msun']:+.1f} ({cmp_s['delta_M_unbound_pct']:+.2f}%) coll_gain_frac={cmp_s['collision_supply_frac_of_total_gain']:.4f} prompt_unbound_frac={cmp_s['prompt_ejecta_frac_of_total_unbound']:.6f}")
     print("status: PASS")
     return 0
 

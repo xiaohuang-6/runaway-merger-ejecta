@@ -1,17 +1,23 @@
 {
-  "schema": "pc-candidate-v2",
+  "schema": "pc-candidate-v3",
   "problem_id": "PC-008580",
   "title": "Collision ejecta and the final mass of runaway merger stars in metal-poor clusters",
   "status": "partially_resolved",
-  "contribution_type": "calibrated_pdmp_ensemble_literature_comparison_and_legacy_audit",
+  "contribution_type": "calibrated_pdmp_ensemble_one_factor_ablation_and_legacy_audit",
   "arithmetic": "exact_python_stdlib_zero_external_dependencies",
   "calibrated_model": {
     "n_scenarios": 17,
+    "n_one_factor_ablations": 13,
+    "S0r_to_S3c_rate_boost": 6.0,
+    "rate_boost_note": "Ad-hoc uncalibrated multiplier used in S0r-S3c to elevate collision counts into the runaway regime; S1r mean M_final jumps from 127.8 to 4174.1 M_sun over rate_boost in {1, 3, 6, 12}.",
+    "gp26_extrapolation_warning": "collAIder (arXiv:2602.10191) spans 0.2-64 M_sun MS stars; applying its fit to M > 64 M_sun targets or companions is an extrapolation beyond the SPH grid.",
+    "s4b_vs_s1r_spread_claim": "withdrawn_replaced_by_one_factor_ablations",
+    "rg25_closely_matching_claim": "withdrawn",
     "wind_law": "Vink (2018): log10(Mdot) = -9.13 + 2.1*log10(M) + 0.74*log10(Z/Zsun)",
     "collision_rate": "Heggie (1976) / Ramirez-Galeano et al. (2025) Eq. Sec. 4.2 with PARSEC Z-dependent radii (Rantala et al. 2026 Table 1)",
     "collision_laws": [
       "Ramirez-Galeano et al. (2025) published [Fe/H]=-2.00 CSV grids (NormalMLT, MLT++L.I., MLT++)",
-      "Gonzalez Prieto et al. (2026) collAIder Z=0.01 Zsun SPH calibration (27,720 runs, v_inf=100 km/s)",
+      "Gonzalez Prieto et al. (2026) collAIder Z=0.01 Zsun SPH calibration (27,720 runs, 0.2-64 M_sun, v_inf=100 km/s; extrapolated above 64 M_sun)",
       "Rantala et al. (2026) Glebbeek (2013) C=0.30 primary+secondary loss",
       "Legacy ad-hoc f=0.1+s+0.4*b^2 baseline"
     ],
@@ -21,14 +27,21 @@
     "GP26_v100_C_OLS": 0.14058,
     "GP26_v100_C_vs_rp_slope": -0.21352,
     "GP26_v100_merger_net_loss_frac": 0.00696,
+    "rate_boost_sensitivity_S1r_M_final_Msun": {"1": 127.8, "3": 263.7, "6": 1480.84, "12": 4174.1},
+    "one_factor_ablation_M_final_Msun": {
+      "inflate_1x": {"NormalMLT": 822.3, "MLTppLI": 864.3, "MLTpp": 901.7, "Rantala26": 894.6, "GP26_SPH_extrap": 893.1},
+      "inflate_60x": {"NormalMLT": 262.4, "MLTppLI": 894.2, "MLTpp": 3220.8, "Rantala26": 2281.9, "GP26_SPH_extrap": 2806.4}
+    },
+    "S5c_collisions_OFF": {"M_acc": 50000.0, "M_wind": 38416.22, "M_final": 12583.78},
+    "S5c_collisions_ON": {"M_add": 1734.26, "M_acc": 50000.0, "M_prompt": 3.53, "M_wind": 39887.48, "M_unbound": 39891.01, "M_final": 12843.25},
     "headline_scenarios": {
-      "S0r_LegacyAdHoc_Runaway_Z0.01": {"M_prompt_over_add": 0.373, "M_final": 581.59, "prompt_share": 0.956, "net_loss_ev_frac": 0.0},
-      "S1r_GP26_SPH_Runaway_Z0.01": {"M_prompt_over_add": 0.113, "M_final": 1480.84, "prompt_share": 0.794, "net_loss_ev_frac": 0.0081},
-      "S2r_Rantala26_Runaway_Z0.01": {"M_prompt_over_add": 0.261, "M_final": 835.39, "prompt_share": 0.933, "net_loss_ev_frac": 0.0},
-      "S3r_Rantala26_Runaway_Z0.10": {"M_prompt_over_add": 0.267, "M_final": 946.52, "prompt_share": 0.732, "net_loss_ev_frac": 0.0},
-      "S3c_Rantala26_Runaway_Z1.00": {"M_prompt_over_add": 0.267, "M_final": 649.2, "prompt_share": 0.380, "net_loss_ev_frac": 0.0},
-      "S4b_RG25_NormalMLT_Macc0_R60x_seg": {"M_prompt_over_add": 2.309, "M_final": 262.4, "prompt_share": 0.962, "net_loss_ev_frac": 0.1749},
-      "S5c_RG25_MLTppLI_Macc1e-2_R15x": {"M_unbound": 39891.0, "M_final": 12843.2, "prompt_share": 0.000, "net_loss_ev_frac": 0.0}
+      "S0r_LegacyAdHoc_Runaway_Z0.01": {"rate_boost": 6.0, "M_prompt_over_add": 0.373, "M_final": 581.59, "prompt_share": 0.956, "net_loss_ev_frac": 0.0},
+      "S1r_GP26_SPH_Runaway_Z0.01": {"rate_boost": 6.0, "M_prompt_over_add": 0.113, "M_final": 1480.84, "prompt_share": 0.794, "net_loss_ev_frac": 0.0081},
+      "S2r_Rantala26_Runaway_Z0.01": {"rate_boost": 6.0, "M_prompt_over_add": 0.261, "M_final": 835.39, "prompt_share": 0.933, "net_loss_ev_frac": 0.0},
+      "S3r_Rantala26_Runaway_Z0.10": {"rate_boost": 6.0, "M_prompt_over_add": 0.267, "M_final": 946.52, "prompt_share": 0.732, "net_loss_ev_frac": 0.0},
+      "S3c_Rantala26_Runaway_Z1.00": {"rate_boost": 6.0, "M_prompt_over_add": 0.267, "M_final": 649.2, "prompt_share": 0.380, "net_loss_ev_frac": 0.0},
+      "S4b_RG25_NormalMLT_Macc0_R60x_seg": {"rate_boost": 1.0, "M_prompt_over_add": 2.309, "M_final": 262.4, "prompt_share": 0.962, "net_loss_ev_frac": 0.1749},
+      "S5c_RG25_MLTppLI_Macc1e-2_R15x": {"rate_boost": 1.0, "M_unbound": 39891.0, "M_final": 12843.2, "prompt_share": 0.000, "net_loss_ev_frac": 0.0}
     }
   },
   "legacy_archive": {

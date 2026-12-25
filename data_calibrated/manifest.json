@@ -1,6 +1,6 @@
 {
-  "schema": "pc-8580-calibrated-manifest-v1",
   "problem_id": "PC-008580",
+  "schema": "pc-8580-calibrated-manifest-v2",
   "files": {
     "MLT++L.I_grid_massloss.csv.gz": {
       "bytes": 1208432,
@@ -15,16 +15,16 @@
       "sha256": "7dc029d7efc4c8e249b7798e20a84ff786a4afcb9db7ccbd45d6dd3c990a9af5"
     },
     "calibrated_results.json": {
-      "bytes": 26170,
-      "sha256": "0437a16f46f0010252919dc32b5e52eeda01078a43e53bbf086e34811cc0f0ca"
+      "bytes": 53139,
+      "sha256": "9a75736adc716cfb8d6cfe738cdd3f59ec5c0c997c611c69443ad549f405c44c"
     },
     "literature_calibration.json": {
       "bytes": 9771,
       "sha256": "444f00701741a36e260c117928583360303b2af237d6a36ea6afc44262b2ef1f"
     },
     "solve_calibrated.py": {
-      "bytes": 23452,
-      "sha256": "9eb39f34caa3159241970329f8d0788882ecddbf7151c2fc6192d4975dc0c59b"
+      "bytes": 31498,
+      "sha256": "59af020080dd4fbfa9717561983704089fd303239a2c7b044f2553fead854861"
     }
   }
 }
